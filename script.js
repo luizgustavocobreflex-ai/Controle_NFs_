@@ -148,10 +148,10 @@ btnRegister.addEventListener("click", () => {
     return;
   }
 
-  fetch(SCRIPT_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ acao: "register_user", user: user, pass: pass })
+  fetch(`${SCRIPT_URL}?acao=login_user&user=${user}&pass=${pass}`)
+  .then(res => res.json())
+  .then(data => {
+    ...
   })
   .then(res => res.json())
   .then(data => {
